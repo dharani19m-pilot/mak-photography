@@ -1,0 +1,34 @@
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Local application configuration
+application-local.properties
+application-prod.properties
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+
+# IDE files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.sts4-cache/
+
+# Node.js
+node_modules/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Original full-resolution photography
+frontend/images/

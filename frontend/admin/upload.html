@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAK Photography | Photo Upload</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>MAK</h2>
+                <span>PHOTOGRAPHY</span>
+                <small>ADMIN STUDIO</small>
+            </div>
+
+            <nav>
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="upload.html" class="nav-link active">Photo Upload</a>
+                <a href="photo-library.html" class="nav-link">Photo Library</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>MAK Photography</span>
+                <small>Management Portal</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">YOUR CONTENT</p>
+                    <h1>Photo Library</h1>
+                </div>
+                <div class="admin-profile">
+                    <span class="avatar">A</span>
+                    <span>Admin</span>
+                </div>
+            </header>
+
+            <section class="welcome">
+                <p class="eyebrow">EXPAND YOUR PORTFOLIO</p>
+                <h2>Every photograph tells a story.</h2>
+                <p>Upload your photographs and organise them into galleries.</p>
+            </section>
+
+            <section class="content-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">STEP 01</p>
+                        <h2>Select a gallery</h2>
+                    </div>
+                </div>
+
+                <select id="gallerySelect" class="gallery-select">
+                    <option value="">Loading galleries...</option>
+                </select>
+
+                <div class="section-heading upload-heading">
+                    <div>
+                        <p class="eyebrow">STEP 02</p>
+                        <h2>Select photographs</h2>
+                    </div>
+
+                    <div id="uploadToast" class="upload-toast" role="status" aria-live="polite">
+                        <div class="upload-toast-icon">✓</div>
+                        <div>
+                            <strong>Upload successful!</strong>
+                            <span id="toastMessage"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="dropZone" class="drop-zone">
+                    <div class="upload-icon">↑</div>
+                    <h3>Drag and drop your photographs</h3>
+                    <p>or browse files from your computer</p>
+
+                    <button id="browseButton" type="button">
+                        Browse photographs
+                    </button>
+
+                    <input type="file" id="photoInput" accept="image/jpeg,image/png" multiple hidden>
+
+                    <small>JPEG and PNG · Maximum 60 MB per image</small>
+                </div>
+
+                <div id="previewSection" hidden>
+                    <div class="section-heading preview-heading">
+                        <h2>Selected photographs</h2>
+                        <span id="selectedCount">0 photos</span>
+                    </div>
+
+                    <div id="previewGrid" class="preview-grid"></div>
+
+                    <div class="upload-actions">
+                        <button id="clearButton" class="secondary-button" type="button">
+                            Clear selection
+                        </button>
+
+                        <button id="uploadButton" type="button">
+                            Upload photographs
+                        </button>
+                    </div>
+                </div>
+
+                <div id="uploadStatus" class="upload-status" role="status" aria-live="polite"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/upload.js"></script>
+</body>
+
+</html>

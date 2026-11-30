@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAK Photography | Admin</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>MAK</h2>
+                <span>PHOTOGRAPHY</span>
+                <small>ADMIN STUDIO</small>
+            </div>
+
+            <nav>
+                <a href="#" class="nav-link active">Dashboard</a>
+                <a href="galleries.html" class="nav-link">Galleries</a>
+                <a href="photo-library.html" class="nav-link">Photo Library</a>
+                <a href="#" class="nav-link">Enquiries</a>
+                <a href="#" class="nav-link">Settings</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>MAK Photography</span>
+                <small>Management Portal</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">MANAGEMENT</p>
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="admin-profile">
+                    <span class="avatar">A</span>
+                    <span>Admin</span>
+                </div>
+            </header>
+
+            <section class="welcome">
+                <p class="eyebrow">WELCOME BACK</p>
+                <h2>Your photography studio, at a glance.</h2>
+                <p>Manage your galleries, photographs and enquiries from one place.</p>
+            </section>
+
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <span>Total Galleries</span>
+                    <h3 id="galleryCount">—</h3>
+                </article>
+                <article class="stat-card">
+                    <span>Total Photographs</span>
+                    <h3 id="photoCount">—</h3>
+                </article>
+                <article class="stat-card">
+                    <span>Published Galleries</span>
+                    <h3 id="publishedCount">—</h3>
+                </article>
+            </section>
+
+            <section class="content-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR CONTENT</p>
+                        <h2>Gallery Management</h2>
+                    </div>
+                    <button id="addGalleryButton" type="button">
+                        + Add Gallery
+                    </button>
+                </div>
+
+                <div id="galleryList" class="gallery-list">
+                    <p>Loading galleries...</p>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

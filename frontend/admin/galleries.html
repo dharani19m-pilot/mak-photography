@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAK Photography | Gallery Management</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <h2>MAK</h2>
+                <span>PHOTOGRAPHY</span>
+                <small>ADMIN STUDIO</small>
+            </div>
+
+            <nav>
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="galleries.html" class="nav-link active">Galleries</a>
+                <a href="photo-library.html" class="nav-link">Photo Library</a>
+                <a href="#" class="nav-link">Enquiries</a>
+                <a href="#" class="nav-link">Settings</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>MAK Photography</span>
+                <small>Management Portal</small>
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">YOUR CONTENT</p>
+                    <h1>Gallery Management</h1>
+                </div>
+
+                <div class="admin-profile">
+                    <span class="avatar">A</span>
+                    <span>Admin</span>
+                </div>
+            </header>
+
+            <section class="welcome">
+                <p class="eyebrow">PHOTOGRAPHY COLLECTIONS</p>
+                <h2>Every story deserves its own gallery.</h2>
+                <p>
+                    Create, organize and manage your photography collections.
+                    Control which galleries appear on your public website.
+                </p>
+            </section>
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <span>Total Galleries</span>
+                    <h3 id="totalGalleries">0</h3>
+                </article>
+
+                <article class="stat-card">
+                    <span>Published Galleries</span>
+                    <h3 id="publishedGalleries">0</h3>
+                </article>
+
+                <article class="stat-card">
+                    <span>Draft Galleries</span>
+                    <h3 id="draftGalleries">0</h3>
+                </article>
+
+            </section>
+
+            <section class="content-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR COLLECTIONS</p>
+                        <h2>All Galleries</h2>
+                    </div>
+
+                    <button id="createGalleryBtn" type="button">
+                        + Create Gallery
+                    </button>
+                </div>
+
+                <div id="galleryLoading" class="gallery-message">
+                    Loading galleries...
+                </div>
+
+                <div id="galleryError" class="gallery-message error" hidden></div>
+
+                <div id="galleryGrid" class="gallery-management-grid"></div>
+
+                <div id="emptyGalleryMessage" class="gallery-message" hidden>
+                    No galleries found. Create your first gallery to get started.
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- EDIT GALLERY MODAL -->
+    <div class="edit-modal" id="editGalleryModal" hidden>
+        <div class="edit-modal-content">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">GALLERY SETTINGS</p>
+                    <h2>Edit Gallery</h2>
+                </div>
+                <button type="button" id="closeGalleryModal">✕</button>
+            </div>
+
+            <form id="editGalleryForm">
+
+                <input type="hidden" id="editGalleryId">
+
+                <label for="editTitle">Gallery Title</label>
+                <input type="text" id="editTitle" maxlength="150" required>
+
+                <label for="editSlug">URL Slug</label>
+                <input type="text" id="editSlug" maxlength="180" required>
+
+                <label for="editDescription">Description</label>
+                <textarea id="editDescription" rows="4"></textarea>
+
+                <label for="editCategory">Category</label>
+                <input type="text" id="editCategory" maxlength="100">
+
+                <label for="editDisplayOrder">Display Order</label>
+                <input type="number" id="editDisplayOrder" min="0" required>
+
+                <p id="editGalleryError" class="gallery-message error" hidden></p>
+
+                <div class="gallery-form-actions">
+                    <button type="button" class="secondary-button" id="cancelGalleryEdit">Cancel</button>
+
+                    <button type="submit" id="saveGalleryButton">
+                        Save Changes
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+
+    <script src="js/galleries.js"></script>
+
+</body>
+
+</html>

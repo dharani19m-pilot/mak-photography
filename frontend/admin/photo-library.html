@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAK Photography | Photo Library</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>MAK</h2>
+                <span>PHOTOGRAPHY</span>
+                <small>ADMIN STUDIO</small>
+            </div>
+
+            <nav>
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="upload.html" class="nav-link">Photo Upload</a>
+                <a href="photo-library.html" class="nav-link active">Photo Library</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>MAK Photography</span>
+                <small>Management Portal</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">YOUR COLLECTION</p>
+                    <h1>Photo Library</h1>
+                </div>
+
+                <div class="admin-profile">
+                    <span class="avatar">A</span>
+                    <span>Admin</span>
+                </div>
+            </header>
+
+            <section class="welcome">
+                <p class="eyebrow">MANAGE YOUR STORIES</p>
+                <h2>Every moment, beautifully organised.</h2>
+                <p>Browse, edit and manage your uploaded photographs.</p>
+            </section>
+
+            <section class="content-section">
+
+                <div class="library-heading">
+                    <div>
+                        <p class="eyebrow">COLLECTION</p>
+                        <h2>Your photographs</h2>
+                    </div>
+
+                    <div id="libraryToast" class="library-toast" role="status" aria-live="polite">
+                        <div class="library-toast-icon">✓</div>
+                        <div>
+                            <strong id="libraryToastTitle">Success</strong>
+                            <p id="libraryToastMessage"></p>
+                        </div>
+                    </div>
+
+                    <a href="upload.html" class="upload-link">
+                        + Upload Photos
+                    </a>
+                </div>
+
+                <div class="library-toolbar">
+                    <select id="gallerySelect" class="gallery-select">
+                        <option value="">Loading galleries...</option>
+                    </select>
+
+                    <span id="photoCountLabel">0 photographs</span>
+                </div>
+
+                <div id="photoGrid" class="photo-library-grid">
+                    <p class="portfolio-status">Loading photographs...</p>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Edit photograph modal -->
+    <div id="editModal" class="edit-modal" hidden>
+        <div class="edit-modal-content">
+
+            <div class="section-heading">
+                <h2>Edit photograph</h2>
+                <button id="closeModalButton" type="button" class="secondary-button">×</button>
+            </div>
+
+            <img id="editImage" class="edit-image" src="" alt="Selected photograph">
+
+            <form id="editPhotoForm">
+
+                <label for="captionInput">Caption</label>
+                <textarea id="captionInput" maxlength="500" rows="3"></textarea>
+
+                <label for="altTextInput">Alternative text</label>
+                <textarea id="altTextInput" maxlength="500" rows="3"></textarea>
+
+                <label for="displayOrderInput">Display order</label>
+                <input id="displayOrderInput" type="number" min="0" required>
+
+                <div class="upload-actions">
+                    <button type="button" id="cancelEditButton" class="secondary-button">
+                        Cancel
+                    </button>
+
+                    <button type="submit" id="savePhotoButton">
+                        Save changes
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script src="js/photo-library.js"></script>
+</body>
+
+</html>
