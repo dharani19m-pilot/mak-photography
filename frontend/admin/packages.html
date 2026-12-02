@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAK Photography | Packages & Pricing</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/packages.css">
+    <script src="js/auth.js"></script>
+    <script>
+        if (!window.MAKAuth) {
+            window.location.replace("login.html");
+        } else {
+            window.MAKAuth.requireAuth();
+        }
+    </script>
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>MAK</h2>
+                <span>PHOTOGRAPHY</span>
+                <small>ADMIN STUDIO</small>
+            </div>
+            <nav>
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="galleries.html" class="nav-link">Galleries</a>
+                <a href="upload.html" class="nav-link">Photo Upload</a>
+                <a href="photo-library.html" class="nav-link">Photo Library</a>
+                <a href="packages.html" class="nav-link active">Packages & Pricing</a>
+            </nav>
+            <div class="sidebar-footer">
+                <span>MAK Photography</span>
+                <small>Management Portal</small>
+            </div>
+        </aside>
+
+        <main class="main-content packages-admin">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">BUSINESS MANAGEMENT</p>
+                    <h1>Packages & Pricing</h1>
+                </div>
+                <div class="admin-profile">
+                    <span class="avatar">A</span>
+                    <span>Admin</span>
+                    <button id="logoutButton" class="logout-button" type="button">Logout</button>
+                </div>
+            </header>
+
+            <section class="welcome">
+                <p class="eyebrow">YOUR OFFERINGS</p>
+                <h2>Manage what your clients can choose.</h2>
+                <p>Update package details, additional services and quotation settings. Changes are saved to your
+                    database.</p>
+            </section>
+
+            <div id="pageMessage" class="package-message" role="status" aria-live="polite"></div>
+
+            <div class="package-tabs" role="tablist">
+                <button class="package-tab active" data-tab="packagesPanel" type="button">Packages</button>
+                <button class="package-tab" data-tab="addonsPanel" type="button">Additional services</button>
+                <button class="package-tab" data-tab="settingsPanel" type="button">Pricing settings</button>
+            </div>
+
+            <!-- PACKAGES -->
+            <section id="packagesPanel" class="package-panel active">
+                <div class="package-panel-heading">
+                    <div>
+                        <p class="eyebrow">YOUR PACKAGES</p>
+                        <h2>Photography packages</h2>
+                    </div>
+                    <button id="addPackageButton" type="button">+ Add package</button>
+                </div>
+                <div id="packagesLoading" class="package-loading">Loading packages...</div>
+                <div id="packagesList" class="managed-package-list"></div>
+            </section>
+
+            <!-- ADD-ONS -->
+            <section id="addonsPanel" class="package-panel" hidden>
+                <div class="package-panel-heading">
+                    <div>
+                        <p class="eyebrow">OPTIONAL EXTRAS</p>
+                        <h2>Additional services</h2>
+                    </div>
+                    <button id="addAddonButton" type="button">+ Add service</button>
+                </div>
+                <div id="addonsLoading" class="package-loading">Loading additional services...</div>
+                <div id="addonsList" class="managed-addon-list"></div>
+            </section>
+
+            <!-- PRICING SETTINGS -->
+            <section id="settingsPanel" class="package-panel" hidden>
+                <div class="package-panel-heading">
+                    <div>
+                        <p class="eyebrow">QUOTE CALCULATOR</p>
+                        <h2>Pricing settings</h2>
+                    </div>
+                </div>
+
+                <form id="settingsForm" class="settings-form">
+                    <div class="settings-group">
+                        <h3>Calculator rules</h3>
+                        <div class="settings-grid">
+                            <label>Currency
+                                <input name="currency" maxlength="3" required>
+                            </label>
+                            <label>Additional event charge
+                                <input name="extraEventCharge" type="number" min="0" step="0.01" required>
+                            </label>
+                            <label>Minimum events
+                                <input name="minEventCount" type="number" min="1" max="50" required>
+                            </label>
+                            <label>Maximum events
+                                <input name="maxEventCount" type="number" min="1" max="50" required>
+                            </label>
+                            <label>Default event count
+                                <input name="defaultEventCount" type="number" min="1" max="50" required>
+                            </label>
+                            <label>Default package
+                                <select name="defaultPackageId" id="defaultPackageSelect">
+                                    <option value="">No default package</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Package section display</h3>
+                        <div class="settings-grid">
+                            <label>Section heading
+                                <input name="sectionHeading" maxlength="255" required>
+                            </label>
+                            <label class="checkbox-setting">
+                                <input name="sectionVisible" type="checkbox">
+                                Show package section on website
+                            </label>
+                            <label class="checkbox-setting">
+                                <input name="showPrices" type="checkbox">
+                                Show package prices
+                            </label>
+                            <label class="checkbox-setting">
+                                <input name="showFeaturedBadge" type="checkbox">
+                                Show featured badge
+                            </label>
+                        </div>
+                        <label>Section subtitle
+                            <textarea name="sectionSubtitle" rows="2"></textarea>
+                        </label>
+                        <label>Pricing disclaimer
+                            <textarea name="pricingDisclaimer" rows="2"></textarea>
+                        </label>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Calculator content</h3>
+                        <label>Calculator heading
+                            <input name="calculatorHeading" maxlength="255">
+                        </label>
+                        <label>Calculator description
+                            <textarea name="calculatorDescription" rows="2"></textarea>
+                        </label>
+                        <label>Calculator button text
+                            <input name="calculatorCtaText" maxlength="100" required>
+                        </label>
+                    </div>
+
+                    <button type="submit">Save pricing settings</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- PACKAGE EDITOR -->
+    <div id="packageModal" class="package-modal" hidden>
+        <div class="package-modal-content">
+            <div class="package-modal-heading">
+                <div>
+                    <p class="eyebrow">PACKAGE DETAILS</p>
+                    <h2 id="packageModalTitle">Add package</h2>
+                </div>
+                <button class="modal-close" type="button" data-close="packageModal">×</button>
+            </div>
+
+            <form id="packageForm">
+                <input type="hidden" name="id">
+                <div class="settings-grid">
+                    <label>Package name
+                        <input name="name" maxlength="150" required>
+                    </label>
+                    <label>URL slug
+                        <input name="slug" maxlength="180" pattern="[a-z0-9]+(-[a-z0-9]+)*" required>
+                    </label>
+                    <label>Label
+                        <input name="label" maxlength="100" placeholder="e.g. SIGNATURE">
+                    </label>
+                    <label>Category
+                        <input name="category" maxlength="100" placeholder="e.g. Wedding">
+                    </label>
+                    <label>Starting price
+                        <input name="price" type="number" min="0" step="0.01" required>
+                    </label>
+                    <label>Currency
+                        <input name="currency" value="INR" maxlength="3" required>
+                    </label>
+                    <label>Button text
+                        <input name="ctaText" maxlength="100" value="Enquire Now" required>
+                    </label>
+                    <label>Display order
+                        <input name="displayOrder" type="number" min="0" value="0" required>
+                    </label>
+                </div>
+                <label>Description
+                    <textarea name="description" rows="3"></textarea>
+                </label>
+
+                <div class="package-checkboxes">
+                    <label><input name="featured" type="checkbox"> Featured package</label>
+                    <label><input name="published" type="checkbox"> Published on website</label>
+                </div>
+
+                <div class="inclusions-editor">
+                    <div class="package-panel-heading">
+                        <h3>Package inclusions</h3>
+                        <button id="addInclusionButton" type="button" class="secondary-button">+ Add inclusion</button>
+                    </div>
+                    <div id="inclusionsList"></div>
+                </div>
+
+                <div class="package-form-actions">
+                    <button type="button" class="secondary-button" data-close="packageModal">Cancel</button>
+                    <button type="submit">Save package</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADD-ON EDITOR -->
+    <div id="addonModal" class="package-modal" hidden>
+        <div class="package-modal-content">
+            <div class="package-modal-heading">
+                <div>
+                    <p class="eyebrow">ADDITIONAL SERVICE</p>
+                    <h2 id="addonModalTitle">Add service</h2>
+                </div>
+                <button class="modal-close" type="button" data-close="addonModal">×</button>
+            </div>
+
+            <form id="addonForm">
+                <input type="hidden" name="id">
+                <label>Service name
+                    <input name="name" maxlength="150" required>
+                </label>
+                <label>Description
+                    <textarea name="description" rows="2"></textarea>
+                </label>
+                <div class="settings-grid">
+                    <label>Category
+                        <input name="category" maxlength="100">
+                    </label>
+                    <label>Price
+                        <input name="price" type="number" min="0" step="0.01" required>
+                    </label>
+                    <label>Currency
+                        <input name="currency" value="INR" maxlength="3" required>
+                    </label>
+                    <label>Display order
+                        <input name="displayOrder" type="number" min="0" value="0" required>
+                    </label>
+                </div>
+                <label class="checkbox-setting">
+                    <input name="published" type="checkbox">
+                    Published on website
+                </label>
+                <div class="package-form-actions">
+                    <button type="button" class="secondary-button" data-close="addonModal">Cancel</button>
+                    <button type="submit">Save service</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/packages.js"></script>
+</body>
+
+</html>
