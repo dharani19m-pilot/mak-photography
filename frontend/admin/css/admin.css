@@ -956,3 +956,132 @@ button:hover {
         width: calc(100vw - 32px);
     }
 }
+
+
+/* ================================
+   ADMIN AUTHENTICATION
+================================ */
+
+.login-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(182, 154, 112, 0.13), transparent 32%),
+        var(--ivory);
+}
+
+.login-card {
+    width: min(100%, 440px);
+    background: #fff;
+    border: 1px solid var(--beige);
+    padding: 44px;
+    box-shadow: 0 18px 55px rgba(36, 35, 33, 0.08);
+}
+
+.login-brand {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.login-brand h1 {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    letter-spacing: 7px;
+}
+
+.login-brand p {
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.login-brand span {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.login-heading {
+    margin-bottom: 28px;
+}
+
+.login-heading h2 {
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.login-heading > p:last-child {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#loginForm label {
+    display: block;
+    font-size: 13px;
+    margin: 18px 0 8px;
+}
+
+#loginForm input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--beige);
+    background: var(--ivory);
+    color: var(--charcoal);
+    font: inherit;
+}
+
+#loginForm input:focus {
+    outline: 1px solid var(--gold);
+    border-color: var(--gold);
+}
+
+#loginForm button {
+    width: 100%;
+    min-height: 49px;
+    margin-top: 18px;
+}
+
+#loginForm button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.login-error {
+    min-height: 18px;
+    margin-top: 12px;
+    color: #B42318;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.login-footnote {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+.admin-profile {
+    gap: 12px;
+}
+
+.logout-button {
+    padding: 9px 13px;
+    font-size: 12px;
+}
+
+@media (max-width: 520px) {
+    .login-card {
+        padding: 32px 24px;
+    }
+
+    .admin-profile {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+}

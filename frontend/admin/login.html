@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAK Photography | Admin Login</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="login-page">
+    <main class="login-card">
+        <div class="login-brand">
+            <h1>MAK</h1>
+            <p>PHOTOGRAPHY</p>
+            <span>ADMIN STUDIO</span>
+        </div>
+
+        <div class="login-heading">
+            <p class="eyebrow">MANAGEMENT PORTAL</p>
+            <h2>Administrator sign in</h2>
+            <p>Sign in with your individual administrator account.</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text"
+                   autocomplete="username" maxlength="100" required>
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password"
+                   autocomplete="current-password" maxlength="128" required>
+
+            <p id="loginError" class="login-error" role="alert" aria-live="polite"></p>
+
+            <button id="loginButton" type="submit">Sign in</button>
+        </form>
+
+        <p class="login-footnote">Authorized administrators only</p>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

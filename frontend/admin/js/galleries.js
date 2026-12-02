@@ -4,6 +4,11 @@ const API_BASE_URL = "http://localhost:8080/api";
 let galleryCache = [];
 
 document.addEventListener("DOMContentLoaded", () => {
+    const logoutButton = document.getElementById("logoutButton");
+    if (logoutButton) {
+        logoutButton.addEventListener("click", () => MAKAuth.logout());
+    }
+
     loadGalleries();
 
     document.getElementById("createGalleryBtn")
@@ -36,7 +41,7 @@ async function loadGalleries() {
     grid.innerHTML = "";
 
     try {
-        const response = await fetch(`${API_BASE_URL}/admin/galleries`);
+        const response = await MAKAuth.fetchWithAuth(`${API_BASE_URL}/admin/galleries`);
 
         if (!response.ok) {
             throw new Error(`Unable to load galleries. HTTP ${response.status}`);
@@ -182,7 +187,7 @@ async function toggleGalleryPublication(galleryId, button) {
     button.textContent = "Updating...";
 
     try {
-        const response = await fetch(
+        const response = await MAKAuth.fetchWithAuth(
             `${API_BASE_URL}/galleries/${galleryId}/publication`,
             {
                 method: "PATCH",
@@ -280,7 +285,7 @@ async function saveGallery(event) {
     saveButton.textContent = "Saving...";
 
     try {
-        const response = await fetch(
+        const response = await MAKAuth.fetchWithAuth(
             `${API_BASE_URL}/galleries/${galleryId}`,
             {
                 method: "PUT",
