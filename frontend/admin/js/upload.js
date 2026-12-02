@@ -1,3 +1,8 @@
+const logoutButton = document.getElementById("logoutButton");
+if (logoutButton) {
+    logoutButton.addEventListener("click", () => MAKAuth.logout());
+}
+
 
 const API_BASE_URL = "http://localhost:8080/api";
 
@@ -191,7 +196,7 @@ uploadButton.addEventListener("click", async () => {
     uploadStatus.textContent = "";
 
     try {
-        const response = await fetch(
+        const response = await MAKAuth.fetchWithAuth(
             `${API_BASE_URL}/galleries/${galleryId}/photos/bulk`,
             {
                 method: "POST",

@@ -42,6 +42,7 @@
                 <div class="admin-profile">
                     <span class="avatar">A</span>
                     <span>Admin</span>
+                    <button type="button" id="logoutButton" class="logout-button">Logout</button>
                 </div>
             </header>
 
@@ -125,6 +126,10 @@
         </div>
     </div>
 
+    <script src="js/auth.js"></script>
+    <script>
+        MAKAuth.requireAuth();
+    </script>
     <script src="js/photo-library.js"></script>
 </body>
 

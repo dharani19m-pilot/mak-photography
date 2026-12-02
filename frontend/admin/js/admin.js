@@ -1,5 +1,29 @@
 
-const API_BASE_URL = "http://localhost:8080/api";
+const API_BASE_URL = MAKAuth.API_BASE_URL;
+
+if (!MAKAuth.requireAuth()) {
+    throw new Error("Administrator authentication required.");
+}
+
+const logoutButton = document.getElementById("logoutButton");
+if (logoutButton) {
+    logoutButton.addEventListener("click", () => MAKAuth.logout());
+}
+
+const adminUsername = document.getElementById("adminUsername");
+const adminAvatar = document.getElementById("adminAvatar");
+if (adminUsername && adminAvatar) {
+    try {
+        const tokenPayload = JSON.parse(atob(
+            MAKAuth.getToken().split(".")[1].replace(/-/g, "+").replace(/_/g, "/")
+        ));
+        const username = tokenPayload.sub || "Administrator";
+        adminUsername.textContent = username;
+        adminAvatar.textContent = username.charAt(0).toUpperCase();
+    } catch {
+        adminUsername.textContent = "Administrator";
+    }
+}
 
 
 async function loadDashboard() {
@@ -25,7 +49,7 @@ async function loadDashboard() {
         // Fetch photographs belonging to each gallery
         const photoCounts = await Promise.all(
             galleries.map(async (gallery) => {
-                const photoResponse = await fetch(
+                const photoResponse = await MAKAuth.fetchWithAuth(
                     `${API_BASE_URL}/galleries/${gallery.id}/photos`
                 );
 

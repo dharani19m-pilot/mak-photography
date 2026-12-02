@@ -39,8 +39,9 @@
                     <h1>Dashboard</h1>
                 </div>
                 <div class="admin-profile">
-                    <span class="avatar">A</span>
-                    <span>Admin</span>
+                    <span class="avatar" id="adminAvatar">A</span>
+                    <span id="adminUsername">Administrator</span>
+                    <button id="logoutButton" class="logout-button" type="button">Log out</button>
                 </div>
             </header>
 
@@ -84,6 +85,8 @@
 
     </div>
 
+    <script src="js/auth.js"></script>
+    <script>MAKAuth.requireAuth();</script>
     <script src="js/admin.js"></script>
 </body>
 
