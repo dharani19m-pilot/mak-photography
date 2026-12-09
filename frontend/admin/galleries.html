@@ -109,6 +109,52 @@
     </div>
 
 
+    <!-- CREATE GALLERY MODAL -->
+    <div class="edit-modal" id="createGalleryModal" hidden>
+        <div class="edit-modal-content">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">NEW COLLECTION</p>
+                    <h2>Create Gallery</h2>
+                </div>
+                <button type="button" id="closeCreateGalleryModal">✕</button>
+            </div>
+
+            <form id="createGalleryForm">
+
+                <label for="createTitle">Gallery Title</label>
+                <input type="text" id="createTitle" maxlength="150" placeholder="e.g. Wedding Photography" required>
+
+                <label for="createSlug">URL Slug</label>
+                <input type="text" id="createSlug" maxlength="180" placeholder="e.g. wedding-photography" required>
+
+                <label for="createDescription">Description</label>
+                <textarea id="createDescription" rows="4" placeholder="Write a short description..."></textarea>
+
+                <label for="createCategory">Category</label>
+                <input type="text" id="createCategory" maxlength="80" placeholder="e.g. Wedding, Pre-Wedding, Events">
+
+                <label for="createDisplayOrder">Display Order</label>
+                <input type="number" id="createDisplayOrder" min="0" value="0" required>
+
+                <p id="createGalleryError" class="gallery-message error" hidden></p>
+
+                <div class="gallery-form-actions">
+                    <button type="button" class="secondary-button" id="cancelCreateGallery">
+                        Cancel
+                    </button>
+
+                    <button type="submit" id="submitCreateGallery">
+                        Create Gallery
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
     <!-- EDIT GALLERY MODAL -->
     <div class="edit-modal" id="editGalleryModal" hidden>
         <div class="edit-modal-content">
