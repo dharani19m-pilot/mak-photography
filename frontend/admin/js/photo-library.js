@@ -4,7 +4,7 @@ if (logoutButton) {
 }
 
 
-const API_BASE_URL = "http://localhost:8080/api";
+const API_BASE_URL = "https://mak-photography-backend.onrender.com/api";
 
 const gallerySelect = document.getElementById("gallerySelect");
 const photoGrid = document.getElementById("photoGrid");

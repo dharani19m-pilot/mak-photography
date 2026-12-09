@@ -29,7 +29,7 @@ if (menuToggle && navigation) {
 // DYNAMIC PORTFOLIO — SPRING BOOT API
 // -----------------------------------
 
-const API_BASE_URL = "http://localhost:8080/api/public";
+const API_BASE_URL = "https://mak-photography-backend.onrender.com/api/public";
 
 const portfolioGrid = document.getElementById("portfolioGrid");
 const filterButtons = document.querySelectorAll(".filter-btn");

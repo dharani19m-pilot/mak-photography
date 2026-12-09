@@ -12,7 +12,7 @@
 "use strict";
 
 (() => {
-    const API_BASE_URL = "http://localhost:8080/api/public";
+    const API_BASE_URL = "https://mak-photography-backend.onrender.com/api/public";
 
     const endpoints = {
         services: `${API_BASE_URL}/services`,

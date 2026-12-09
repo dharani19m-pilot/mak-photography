@@ -1,7 +1,7 @@
 
 "use strict";
 
-const API_BASE = "http://localhost:8080/api";
+const API_BASE = "https://mak-photography-backend.onrender.com/api";
 
 const ENDPOINTS = {
     services: `${API_BASE}/admin/services`,

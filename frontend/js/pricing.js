@@ -2,7 +2,7 @@
 (() => {
     "use strict";
 
-    const API = "http://localhost:8080/api";
+    const API = "https://mak-photography-backend.onrender.com/api";
     const WHATSAPP_NUMBER = "918754767917";
 
     const state = {
