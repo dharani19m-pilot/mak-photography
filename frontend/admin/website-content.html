@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Content | MAK Photography Admin</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+
+    <style>
+        /* Website Content page — aligned with the MAK admin dashboard */
+        .main-content.content-page {
+            padding: 40px 5%;
+            min-width: 0;
+        }
+
+        .content-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .content-header .eyebrow {
+            color: var(--gold);
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .content-header h1 {
+            font-family: Georgia, serif;
+            font-size: 36px;
+            font-weight: 400;
+            margin: 0 0 8px;
+        }
+
+        .content-header p:last-child {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .content-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0 0 28px;
+            border-bottom: 1px solid var(--beige);
+            padding: 0 0 14px;
+        }
+
+        .content-tabs .content-tab {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid transparent;
+            border-radius: 3px;
+            padding: 11px 17px;
+            font: 600 13px Arial, sans-serif;
+            transition: background .2s, color .2s;
+        }
+
+        .content-tabs .content-tab:hover:not(.active) {
+            background: var(--beige);
+            color: var(--charcoal);
+        }
+
+        .content-tabs .content-tab.active {
+            background: var(--charcoal);
+            color: #fff;
+            border-color: var(--charcoal);
+        }
+
+        .content-panel {
+            display: none;
+        }
+
+        .content-panel.active {
+            display: block;
+        }
+
+        .content-card {
+            background: #fff;
+            border: 1px solid var(--beige);
+            border-radius: 0;
+            padding: 28px 30px;
+            margin-bottom: 24px;
+        }
+
+        .content-card>h2 {
+            font-family: Georgia, serif;
+            font-size: 24px;
+            font-weight: 400;
+            margin: 0 0 22px;
+        }
+
+        .content-card>p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin: -10px 0 22px;
+        }
+
+        .content-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px 24px;
+        }
+
+        .content-form .full-width {
+            grid-column: 1/-1;
+        }
+
+        .content-form label {
+            display: block;
+            color: var(--charcoal);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .content-form input:not([type=checkbox]),
+        .content-form textarea,
+        .content-form select {
+            display: block;
+            width: 100%;
+            min-height: 44px;
+            padding: 12px 13px;
+            border: 1px solid #ded9d0;
+            border-radius: 2px;
+            background: #fff;
+            color: var(--charcoal);
+            font: 14px Arial, sans-serif;
+            outline: none;
+        }
+
+        .content-form textarea {
+            min-height: 112px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .content-form input:focus,
+        .content-form textarea:focus,
+        .content-form select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(182, 154, 112, .12);
+        }
+
+        .content-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-top: 25px;
+        }
+
+        .content-checkbox input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--charcoal);
+        }
+
+        .content-checkbox label {
+            margin: 0;
+        }
+
+        .content-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .content-button {
+            border: 1px solid var(--charcoal);
+            border-radius: 2px;
+            padding: 12px 19px;
+            cursor: pointer;
+            background: var(--charcoal);
+            color: #fff;
+            font: 13px Arial, sans-serif;
+            transition: background .2s, border-color .2s;
+        }
+
+        .content-button:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #fff;
+        }
+
+        .content-button.secondary {
+            background: var(--beige);
+            border-color: var(--beige);
+            color: var(--charcoal);
+        }
+
+        .content-button.secondary:hover {
+            background: #ded5c8;
+            border-color: #ded5c8;
+        }
+
+        .content-button.danger {
+            background: #9d4845;
+            border-color: #9d4845;
+            color: #fff;
+        }
+
+        .content-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .content-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 20px;
+            border: 1px solid #e9e5de;
+            background: #fff;
+        }
+
+        .content-item h3 {
+            font: 600 16px Arial, sans-serif;
+            margin: 0 0 8px;
+        }
+
+        .content-item p {
+            margin: 5px 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .content-item-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .content-status {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        .content-status.published {
+            color: #397653;
+        }
+
+        .content-status.hidden {
+            color: #a16c24;
+        }
+
+        .content-message {
+            margin: 0 0 20px;
+            padding: 13px 16px;
+            border: 1px solid transparent;
+            font-size: 13px;
+        }
+
+        .content-message:empty {
+            display: none;
+        }
+
+        .content-message.success {
+            display: block;
+            background: #edf4ee;
+            border-color: #d6e7d9;
+            color: #28613d;
+        }
+
+        .content-message.error {
+            display: block;
+            background: #f8eceb;
+            border-color: #ecd4d1;
+            color: #963b36;
+        }
+
+        .content-empty {
+            color: var(--muted);
+            padding: 20px 0;
+            font-size: 14px;
+        }
+
+        .sidebar .brand {
+            margin-bottom: 55px;
+        }
+
+        .sidebar nav {
+            gap: 8px;
+        }
+
+        .sidebar .nav-link {
+            display: block;
+        }
+
+        .sidebar .nav-link.active {
+            background: #3B3833;
+            color: #fff;
+        }
+
+        .sidebar .sidebar-logout {
+            margin-top: 24px;
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            color: #D6D0C7;
+            padding: 12px 14px;
+            font-size: 13px;
+        }
+
+        .sidebar .sidebar-logout:hover {
+            background: #3B3833;
+            color: #fff;
+        }
+
+        @media(max-width:900px) {
+            .main-content.content-page {
+                padding: 30px 24px;
+            }
+        }
+
+        @media(max-width:768px) {
+            .content-header {
+                align-items: flex-start;
+            }
+
+            .content-form {
+                grid-template-columns: 1fr;
+            }
+
+            .content-form .full-width {
+                grid-column: auto;
+            }
+
+            .content-item {
+                flex-direction: column;
+            }
+
+            .content-checkbox {
+                padding-top: 0;
+            }
+        }
+
+        @media(max-width:600px) {
+            .content-header h1 {
+                font-size: 30px;
+            }
+
+            .content-card {
+                padding: 22px 18px;
+            }
+
+            .content-tabs {
+                gap: 6px;
+            }
+
+            .content-tabs .content-tab {
+                padding: 10px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Keep this navigation consistent with your existing admin pages -->
+    <div class="admin-layout">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>MAK</h2>
+                <span>PHOTOGRAPHY</span>
+                <small>ADMIN STUDIO</small>
+            </div>
+
+            <nav>
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="galleries.html" class="nav-link">Galleries</a>
+                <a href="upload.html" class="nav-link">Photo Upload</a>
+                <a href="photo-library.html" class="nav-link">Photo Library</a>
+                <a href="packages.html" class="nav-link">Packages & Pricing</a>
+                <a href="website-content.html" class="nav-link active">Website Content</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>MAK Photography</span>
+                <small>Management Portal</small>
+            </div>
+        </aside>
+
+        <main class="main-content content-page">
+
+            <header class="topbar content-header">
+                <div>
+                    <p class="eyebrow">YOUR WEBSITE</p>
+                    <h1>Website Content</h1>
+                    <p>Manage the content displayed on your public photography website.</p>
+                </div>
+                <div class="admin-profile">
+                    <span class="avatar" id="adminAvatar">A</span>
+                    <span id="adminUsername">Administrator</span>
+                    <button id="logoutButton" class="logout-button" type="button">Log out</button>
+                </div>
+            </header>
+
+            <div id="contentMessage" class="content-message"></div>
+
+            <div class="content-tabs">
+                <button class="content-tab active" data-tab="services">
+                    Services
+                </button>
+
+                <button class="content-tab" data-tab="testimonials">
+                    Testimonials
+                </button>
+
+                <button class="content-tab" data-tab="sections">
+                    Website Sections
+                </button>
+
+                <button class="content-tab" data-tab="settings">
+                    Business Details
+                </button>
+            </div>
+
+            <!-- SERVICES -->
+            <section id="servicesPanel" class="content-panel active">
+
+                <div class="content-card">
+                    <h2 id="serviceFormTitle">Add Photography Service</h2>
+
+                    <form id="serviceForm" class="content-form">
+
+                        <input type="hidden" id="serviceId">
+
+                        <div>
+                            <label for="serviceName">Service Name *</label>
+                            <input id="serviceName" required maxlength="150">
+                        </div>
+
+                        <div>
+                            <label for="serviceSlug">URL Slug *</label>
+                            <input id="serviceSlug" required maxlength="180">
+                        </div>
+
+                        <div>
+                            <label for="serviceCategory">Category</label>
+                            <input id="serviceCategory" maxlength="100">
+                        </div>
+
+                        <div class="full-width">
+                            <label for="serviceDescription">Description</label>
+                            <textarea id="serviceDescription"></textarea>
+                        </div>
+
+                        <div>
+                            <label for="serviceOrder">Display Order</label>
+                            <input id="serviceOrder" type="number" value="0">
+                        </div>
+
+                        <div class="content-checkbox">
+                            <input id="servicePublished" type="checkbox">
+                            <label for="servicePublished">Publish on website</label>
+                        </div>
+
+                        <div class="full-width content-actions">
+                            <button class="content-button" type="submit">
+                                Save Service
+                            </button>
+
+                            <button class="content-button secondary" type="button" id="cancelServiceEdit">
+                                Clear Form
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="content-card">
+                    <h2>Existing Services</h2>
+                    <div id="servicesList" class="content-list">
+                        <p class="content-empty">Loading services...</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- TESTIMONIALS -->
+            <section id="testimonialsPanel" class="content-panel">
+
+                <div class="content-card">
+                    <h2 id="testimonialFormTitle">Add Testimonial</h2>
+
+                    <form id="testimonialForm" class="content-form">
+
+                        <input type="hidden" id="testimonialId">
+
+                        <div>
+                            <label for="clientName">Client Name *</label>
+                            <input id="clientName" required maxlength="150">
+                        </div>
+
+                        <div>
+                            <label for="eventType">Event Type</label>
+                            <input id="eventType" maxlength="100" placeholder="Wedding, Engagement, etc.">
+                        </div>
+
+                        <div class="full-width">
+                            <label for="testimonialReview">Review *</label>
+                            <textarea id="testimonialReview" required></textarea>
+                        </div>
+
+                        <div>
+                            <label for="testimonialRating">Rating</label>
+                            <select id="testimonialRating">
+                                <option value="5">5 Stars</option>
+                                <option value="4">4 Stars</option>
+                                <option value="3">3 Stars</option>
+                                <option value="2">2 Stars</option>
+                                <option value="1">1 Star</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="testimonialOrder">Display Order</label>
+                            <input id="testimonialOrder" type="number" value="0">
+                        </div>
+
+                        <div class="content-checkbox">
+                            <input id="testimonialPublished" type="checkbox">
+                            <label for="testimonialPublished">
+                                Publish on website
+                            </label>
+                        </div>
+
+                        <div class="full-width content-actions">
+                            <button class="content-button" type="submit">
+                                Save Testimonial
+                            </button>
+
+                            <button class="content-button secondary" type="button" id="cancelTestimonialEdit">
+                                Clear Form
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="content-card">
+                    <h2>Existing Testimonials</h2>
+                    <div id="testimonialsList" class="content-list">
+                        <p class="content-empty">Loading testimonials...</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- WEBSITE SECTIONS -->
+            <section id="sectionsPanel" class="content-panel">
+
+                <div class="content-card">
+                    <h2 id="sectionFormTitle">Add Website Section</h2>
+
+                    <form id="sectionForm" class="content-form">
+
+                        <input type="hidden" id="sectionId">
+
+                        <div>
+                            <label for="sectionKey">Section Key *</label>
+                            <input id="sectionKey" required maxlength="100" placeholder="about, hero, contact">
+                        </div>
+
+                        <div>
+                            <label for="sectionHeading">Heading</label>
+                            <input id="sectionHeading" maxlength="255">
+                        </div>
+
+                        <div class="full-width">
+                            <label for="sectionSubtitle">Subtitle</label>
+                            <textarea id="sectionSubtitle"></textarea>
+                        </div>
+
+                        <div>
+                            <label for="sectionOrder">Display Order</label>
+                            <input id="sectionOrder" type="number" value="0">
+                        </div>
+
+                        <div class="content-checkbox">
+                            <input id="sectionVisible" type="checkbox" checked>
+                            <label for="sectionVisible">Visible on website</label>
+                        </div>
+
+                        <div class="full-width content-actions">
+                            <button class="content-button" type="submit">
+                                Save Section
+                            </button>
+
+                            <button class="content-button secondary" type="button" id="cancelSectionEdit">
+                                Clear Form
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="content-card">
+                    <h2>Website Sections</h2>
+                    <div id="sectionsList" class="content-list">
+                        <p class="content-empty">Loading sections...</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- BUSINESS DETAILS -->
+            <section id="settingsPanel" class="content-panel">
+
+                <div class="content-card">
+                    <h2>Business Details</h2>
+
+                    <p>
+                        Update the information displayed on your public website.
+                    </p>
+
+                    <form id="settingsForm" class="content-form">
+
+                        <div>
+                            <label for="businessName">Business Name</label>
+                            <input id="businessName">
+                        </div>
+
+                        <div>
+                            <label for="tagline">Tagline</label>
+                            <input id="tagline">
+                        </div>
+
+                        <div>
+                            <label for="whatsappNumber">WhatsApp Number</label>
+                            <input id="whatsappNumber">
+                        </div>
+
+                        <div>
+                            <label for="contactEmail">Contact Email</label>
+                            <input id="contactEmail" type="email">
+                        </div>
+
+                        <div>
+                            <label for="instagramUrl">Instagram URL</label>
+                            <input id="instagramUrl" type="url">
+                        </div>
+
+                        <div>
+                            <label for="facebookUrl">Facebook URL</label>
+                            <input id="facebookUrl" type="url">
+                        </div>
+
+                        <div>
+                            <label for="businessLocation">Business Location</label>
+                            <input id="businessLocation">
+                        </div>
+
+                        <div class="full-width">
+                            <label for="aboutDescription">About Description</label>
+                            <textarea id="aboutDescription"></textarea>
+                        </div>
+
+                        <div class="full-width">
+                            <label for="heroHeading">Hero Heading</label>
+                            <input id="heroHeading">
+                        </div>
+
+                        <div class="full-width">
+                            <label for="heroSubtitle">Hero Subtitle</label>
+                            <textarea id="heroSubtitle"></textarea>
+                        </div>
+
+                        <div class="full-width content-actions">
+                            <button class="content-button" type="submit">
+                                Save Business Details
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        if (!window.MAKAuth) {
+            throw new Error("MAK authentication module was not loaded.");
+        }
+
+        window.MAKAuth.requireAuth();
+    </script>
+    <script src="js/website-content.js"></script>
+
+</body>
+
+</html>
