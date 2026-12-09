@@ -1,5 +1,10 @@
+const logoutButton = document.getElementById("logoutButton");
+if (logoutButton) {
+    logoutButton.addEventListener("click", () => MAKAuth.logout());
+}
 
-const API_BASE_URL = "http://localhost:8080/api";
+
+const API_BASE_URL = "https://mak-photography-backend.onrender.com/api";
 
 const gallerySelect = document.getElementById("gallerySelect");
 const photoGrid = document.getElementById("photoGrid");
@@ -52,7 +57,7 @@ async function loadPhotos(galleryId) {
     photoGrid.textContent = "Loading photographs...";
 
     try {
-        const response = await fetch(
+        const response = await MAKAuth.fetchWithAuth(
             `${API_BASE_URL}/galleries/${galleryId}/photos`
         );
 
@@ -186,7 +191,7 @@ function renderPhotos() {
 
 async function setCoverPhoto(photo) {
     try {
-        const response = await fetch(
+        const response = await MAKAuth.fetchWithAuth(
             `${API_BASE_URL}/galleries/${currentGalleryId}/cover`,
             {
                 method: "PATCH",
@@ -268,7 +273,7 @@ document.getElementById("editPhotoForm")
         saveButton.disabled = true;
 
         try {
-            const response = await fetch(
+            const response = await MAKAuth.fetchWithAuth(
                 `${API_BASE_URL}/galleries/${currentGalleryId}/photos/${currentPhoto.id}`,
                 {
                     method: "PUT",
@@ -307,7 +312,7 @@ async function deletePhoto(photoId) {
     if (!confirmed) return;
 
     try {
-        const response = await fetch(
+        const response = await MAKAuth.fetchWithAuth(
             `${API_BASE_URL}/galleries/${currentGalleryId}/photos/${photoId}`,
             { method: "DELETE" }
         );

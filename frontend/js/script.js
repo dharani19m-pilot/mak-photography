@@ -29,7 +29,7 @@ if (menuToggle && navigation) {
 // DYNAMIC PORTFOLIO — SPRING BOOT API
 // -----------------------------------
 
-const API_BASE_URL = "http://localhost:8080/api/public";
+const API_BASE_URL = "https://mak-photography-backend.onrender.com/api/public";
 
 const portfolioGrid = document.getElementById("portfolioGrid");
 const filterButtons = document.querySelectorAll(".filter-btn");
@@ -356,6 +356,7 @@ filterButtons.forEach((button) => {
 // Load galleries when the page opens.
 loadPublishedGalleries();
 
+
 // -----------------------------------
 // IMAGE LIGHTBOX
 // -----------------------------------
@@ -369,83 +370,84 @@ let visibleImages = [];
 let currentImageIndex = 0;
 
 function refreshVisibleImages() {
-    if (galleryDetail && !galleryDetail.hidden) {
-        visibleImages = Array.from(
-            galleryPhotosGrid.querySelectorAll("img")
-        );
-        return;
-    }
-    visibleImages = portfolioItems
-        .filter(item => !item.hidden && item.style.display !== "none")
-        .map(item => item.querySelector("img"))
-        .filter(Boolean);
+    visibleImages = Array.from(
+        document.querySelectorAll(
+            ".portfolio-item:not([hidden]) img, .gallery-photo-item img"
+        )
+    );
 }
 
 function showLightboxImage(index) {
-    if (!visibleImages.length || !lightbox || !lightboxImage) return;
+    if (!visibleImages.length) return;
 
-    currentImageIndex = (index + visibleImages.length) % visibleImages.length;
+    currentImageIndex =
+        (index + visibleImages.length) % visibleImages.length;
+
     const image = visibleImages[currentImageIndex];
-    lightboxImage.src = image.currentSrc || image.src;
-    lightboxImage.alt = image.alt || "MAK Photography portfolio image";
+
+    lightboxImage.src = image.src;
+    lightboxImage.alt = image.alt || "MAK Photography";
 }
 
 function openLightbox(image) {
     refreshVisibleImages();
+
     const index = visibleImages.indexOf(image);
-    if (index < 0 || !lightbox) return;
+
+    if (index < 0) return;
 
     showLightboxImage(index);
-    lightbox.classList.add("active");
-    lightbox.setAttribute("aria-hidden", "false");
+    lightbox.hidden = false;
     document.body.style.overflow = "hidden";
-    if (closeButton) closeButton.focus();
 }
 
 function closeLightbox() {
-    if (!lightbox) return;
-    lightbox.classList.remove("active");
-    lightbox.setAttribute("aria-hidden", "true");
+    lightbox.hidden = true;
+    lightboxImage.src = "";
     document.body.style.overflow = "";
 }
 
-if (portfolioGrid) {
-    portfolioGrid.addEventListener("click", (event) => {
-        const item = event.target.closest(".portfolio-item");
-        if (!item || item.hidden) return;
-        openGalleryDetail(item.dataset.slug);
-    });
-}
+document.addEventListener("click", event => {
+    const image = event.target.closest(
+        ".portfolio-item img, .gallery-photo-item img"
+    );
 
-if (galleryPhotosGrid) {
-    galleryPhotosGrid.addEventListener("click", event => {
-        const image = event.target.closest("img");
-        if (image) {
-            openLightbox(image);
-        }
-    });
-}
+    if (image) {
+        openLightbox(image);
+    }
+});
 
-if (closeButton) closeButton.addEventListener("click", closeLightbox);
-if (nextButton) nextButton.addEventListener("click", () => showLightboxImage(currentImageIndex + 1));
-if (prevButton) prevButton.addEventListener("click", () => showLightboxImage(currentImageIndex - 1));
+closeButton?.addEventListener("click", closeLightbox);
 
-if (lightbox) {
-    lightbox.addEventListener("click", (event) => {
-        if (event.target === lightbox) closeLightbox();
-    });
-}
+nextButton?.addEventListener("click", () => {
+    showLightboxImage(currentImageIndex + 1);
+});
 
-document.addEventListener("keydown", (event) => {
-    if (!lightbox || !lightbox.classList.contains("active")) return;
+prevButton?.addEventListener("click", () => {
+    showLightboxImage(currentImageIndex - 1);
+});
+
+lightbox?.addEventListener("click", event => {
+    if (event.target === lightbox) {
+        closeLightbox();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (!lightbox || lightbox.hidden) return;
+
     if (event.key === "Escape") closeLightbox();
-    if (event.key === "ArrowRight") showLightboxImage(currentImageIndex + 1);
-    if (event.key === "ArrowLeft") showLightboxImage(currentImageIndex - 1);
+    if (event.key === "ArrowRight") {
+        showLightboxImage(currentImageIndex + 1);
+    }
+    if (event.key === "ArrowLeft") {
+        showLightboxImage(currentImageIndex - 1);
+    }
 });
 
 // -----------------------------------
- // UNIFIED PACKAGE ESTIMATE & ENQUIRY
- // -----------------------------------
+// DATABASE-DRIVEN PACKAGES, QUOTATION & ENQUIRY
+// -----------------------------------
 const packageSelect = document.getElementById("packageSelect");
 const eventCount = document.getElementById("eventCount");
 const selectedPackage = document.getElementById("selectedPackage");
@@ -454,94 +456,474 @@ const addonTotal = document.getElementById("addonTotal");
 const totalPrice = document.getElementById("totalPrice");
 const bookingForm = document.getElementById("bookingForm");
 const weddingDateInput = document.getElementById("weddingDate");
-const whatsappNumber = "918754767917"; // Confirm this business number before launch.
+const bookingPackage = document.getElementById("bookingPackage");
+const whatsappNumber = "918754767917"; // Confirm before production.
 
-const addons = [
-    document.getElementById("preWedding"),
-    document.getElementById("cinematic"),
-    document.getElementById("album"),
-    document.getElementById("extraCandid")
-].filter(Boolean);
+const pricingState = {
+    packages: [],
+    addons: [],
+    settings: {}
+};
 
 const weddingEventInputs = Array.from(
     document.querySelectorAll('input[name="weddingEvents"]')
 );
 
-function formatINR(amount) {
-    return new Intl.NumberFormat("en-IN", {
-        style: "currency",
-        currency: "INR",
-        maximumFractionDigits: 0
-    }).format(amount);
+function formatPrice(amount, currency = pricingState.settings.currency || "INR") {
+    const numericAmount = Number(amount || 0);
+
+    try {
+        return new Intl.NumberFormat("en-IN", {
+            style: "currency",
+            currency,
+            maximumFractionDigits: 0
+        }).format(numericAmount);
+    } catch (error) {
+        return `${currency} ${numericAmount.toLocaleString("en-IN")}`;
+    }
+}
+
+function escapePricingHtml(value = "") {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+async function fetchPricingData(path) {
+    const response = await fetch(`${API_BASE_URL}${path}`);
+
+    if (!response.ok) {
+        throw new Error(`Pricing API ${path} returned HTTP ${response.status}`);
+    }
+
+    return response.json();
 }
 
 function getSelectedEventNames() {
     return weddingEventInputs
         .filter(input => input.checked)
-        .map(input => input.value);
+        .map(input => {
+            const label = input.closest("label");
+            return label?.querySelector("span")?.textContent.trim() ||
+                input.value;
+        });
+}
+
+function getSelectedPackageRecord() {
+    const selectedId = packageSelect?.value;
+
+    return pricingState.packages.find(
+        item => String(item.id) === String(selectedId)
+    );
+}
+
+function getSelectedAddonInputs() {
+    return Array.from(
+        document.querySelectorAll(
+            ".addon-option input[type='checkbox']:checked"
+        )
+    );
 }
 
 function getSelectedAddonNames() {
-    return addons
-        .filter(addon => addon.checked)
-        .map(addon => addon.closest("label")?.querySelector("span")?.textContent.trim())
-        .filter(Boolean);
+    return getSelectedAddonInputs().map(
+        input => input.dataset.name
+    );
 }
 
 function getQuotation() {
-    const basePrice = Number(packageSelect?.value || 0);
+    const selectedPackageRecord = getSelectedPackageRecord();
+
+    if (!selectedPackageRecord) return null;
+
     const eventNames = getSelectedEventNames();
-    const events = Math.max(eventNames.length, 1);
-    const extraEventPrice = Math.max(0, events - 1) * 8000;
-    const extrasPrice = addons.reduce(
-        (sum, addon) => sum + (addon.checked ? Number(addon.value) : 0), 0
+    const events = eventNames.length;
+
+    const extraEventCharge = Number(
+        pricingState.settings.extraEventCharge ?? 0
     );
 
-    if (eventCount) eventCount.value = String(events);
+    const extraEventTotal =
+        Math.max(0, events - 1) * extraEventCharge;
+
+    const selectedAddons = getSelectedAddonInputs();
+
+    const addonsTotal = selectedAddons.reduce(
+        (total, input) => total + Number(input.value || 0),
+        0
+    );
+
+    const packagePrice = Number(selectedPackageRecord.price || 0);
+
+    const total =
+        packagePrice + extraEventTotal + addonsTotal;
 
     return {
-        packageName: packageSelect?.options[packageSelect.selectedIndex]?.text
-            .split(" — ")[0] || "Not selected",
+        packageId: selectedPackageRecord.id,
+        packageName: selectedPackageRecord.name,
+        packagePrice,
         events,
         eventNames,
-        extrasPrice,
-        total: basePrice + extraEventPrice + extrasPrice,
-        addonNames: getSelectedAddonNames()
+        extraEventCharge,
+        extraEventTotal,
+        addonNames: getSelectedAddonNames(),
+        addonsTotal,
+        total,
+        currency: selectedPackageRecord.currency ||
+            pricingState.settings.currency ||
+            "INR"
     };
 }
 
 function calculateQuotation() {
-    if (!packageSelect || !totalPrice) return null;
-
     const quotation = getQuotation();
-    if (selectedPackage) selectedPackage.textContent = quotation.packageName;
-    if (selectedEventsLabel) selectedEventsLabel.textContent = String(quotation.eventNames.length);
-    if (addonTotal) addonTotal.textContent = formatINR(quotation.extrasPrice);
-    totalPrice.textContent = formatINR(quotation.total);
+
+    if (!quotation) {
+        if (selectedPackage) selectedPackage.textContent = "—";
+        if (selectedEventsLabel) selectedEventsLabel.textContent = "—";
+        if (addonTotal) addonTotal.textContent = "—";
+        if (totalPrice) totalPrice.textContent = "Contact us";
+        return null;
+    }
+
+    if (selectedPackage) {
+        selectedPackage.textContent =
+            formatPrice(quotation.packagePrice, quotation.currency);
+    }
+
+    if (selectedEventsLabel) {
+        const eventText = quotation.events === 1
+            ? "1 event"
+            : `${quotation.events} events`;
+
+        const extraText = quotation.extraEventTotal > 0
+            ? ` (+ ${formatPrice(quotation.extraEventTotal, quotation.currency)})`
+            : "";
+
+        selectedEventsLabel.textContent = eventText + extraText;
+    }
+
+    if (addonTotal) {
+        addonTotal.textContent =
+            formatPrice(quotation.addonsTotal, quotation.currency);
+    }
+
+    if (totalPrice) {
+        totalPrice.textContent =
+            formatPrice(quotation.total, quotation.currency);
+    }
 
     return quotation;
 }
 
-if (packageSelect) packageSelect.addEventListener("change", calculateQuotation);
-weddingEventInputs.forEach(input => input.addEventListener("change", calculateQuotation));
-addons.forEach(addon => addon.addEventListener("change", calculateQuotation));
+function syncBookingPackageFromCalculator() {
+    if (bookingPackage && packageSelect) {
+        bookingPackage.value = packageSelect.value;
+    }
+}
 
-calculateQuotation();
+function syncCalculatorFromBooking() {
+    if (packageSelect && bookingPackage?.value) {
+        packageSelect.value = bookingPackage.value;
+        calculateQuotation();
+    }
+}
 
-// Set the minimum wedding date to today using the visitor's local date.
+function renderPackageCards() {
+    const grid = document.querySelector(
+        ".packages-section .packages-grid"
+    );
+
+    if (!grid) return;
+
+    if (!pricingState.packages.length) {
+        grid.innerHTML =
+            '<p class="portfolio-status">Our collections are being updated. Please contact us for details.</p>';
+        return;
+    }
+
+    grid.innerHTML = pricingState.packages.map(item => {
+        const inclusions = Array.isArray(item.inclusions)
+            ? item.inclusions
+            : [];
+
+        const settings = pricingState.settings;
+
+        const showPrice = settings.showPrices !== false;
+        const showFeaturedBadge = settings.showFeaturedBadge !== false;
+
+        const priceMarkup = showPrice
+            ? `<div class="package-price">${formatPrice(item.price, item.currency || settings.currency || "INR")}</div>`
+            : "";
+
+        const featuredMarkup =
+            item.featured && showFeaturedBadge
+                ? `<span class="package-badge">${escapePricingHtml(item.label || "Most Popular")}</span>`
+                : "";
+
+        return `
+            <article class="package-card ${item.featured ? "featured" : ""}">
+                ${featuredMarkup}
+                <h3>${escapePricingHtml(item.name)}</h3>
+                ${item.description
+                    ? `<p>${escapePricingHtml(item.description)}</p>`
+                    : ""}
+                ${priceMarkup}
+                <ul>
+                    ${inclusions.map(value =>
+                        `<li>${escapePricingHtml(value)}</li>`
+                    ).join("")}
+                </ul>
+                <a href="#booking" class="package-button"
+                   data-package-id="${escapePricingHtml(item.id)}">
+                    ${escapePricingHtml(item.ctaText || "Enquire Now")} ↗
+                </a>
+            </article>`;
+    }).join("");
+
+    grid.querySelectorAll("[data-package-id]").forEach(link => {
+        link.addEventListener("click", () => {
+            if (packageSelect) {
+                packageSelect.value = link.dataset.packageId;
+                syncBookingPackageFromCalculator();
+                calculateQuotation();
+            }
+            if (bookingPackage) {
+                bookingPackage.value = link.dataset.packageId;
+            }
+        });
+    });
+}
+
+function renderPackageOptions() {
+    if (packageSelect) {
+        packageSelect.innerHTML = pricingState.packages.map(item =>
+            `<option value="${escapePricingHtml(item.id)}">${escapePricingHtml(item.name)}</option>`
+        ).join("");
+    }
+
+    if (bookingPackage) {
+        bookingPackage.innerHTML = `
+            <option value="">Not sure yet</option>
+            ${pricingState.packages.map(item =>
+                `<option value="${escapePricingHtml(item.id)}">${escapePricingHtml(item.name)}</option>`
+            ).join("")}`;
+    }
+
+    const defaultId = pricingState.settings.defaultPackageId;
+    const hasDefault = pricingState.packages.some(
+        item => String(item.id) === String(defaultId)
+    );
+
+    if (packageSelect && pricingState.packages.length) {
+        packageSelect.value = String(
+            hasDefault ? defaultId : pricingState.packages[0].id
+        );
+    }
+
+    syncBookingPackageFromCalculator();
+}
+
+function renderAddonOptions() {
+    const addonRows = Array.from(
+        document.querySelectorAll(".addon-option")
+    );
+
+    const addons = [...pricingState.addons].sort(
+        (a, b) => a.displayOrder - b.displayOrder
+    );
+
+    console.log("Existing add-on rows:", addonRows.length);
+    console.log("API add-ons:", addons.length);
+
+    addonRows.forEach((label, index) => {
+        const item = addons[index];
+
+        if (!item) {
+            label.hidden = true;
+            return;
+        }
+
+        label.hidden = false;
+
+        const checkbox = label.querySelector('input[type="checkbox"]');
+        const name = label.querySelector("span");
+        const price = label.querySelector("strong");
+
+        if (!checkbox || !name || !price) {
+            console.error("Invalid add-on HTML row:", label);
+            return;
+        }
+
+        // Preserve the existing checkbox and its selection.
+        checkbox.value = Number(item.price || 0);
+        checkbox.dataset.id = item.id;
+        checkbox.dataset.name = item.name;
+        checkbox.classList.add("dynamic-pricing-addon");
+
+        name.textContent = item.name;
+
+        price.textContent =
+            `+ ${formatPrice(item.price, item.currency || "INR")}`;
+
+        // Avoid registering duplicate listeners.
+        checkbox.onchange = calculateQuotation;
+    });
+
+    console.log("Add-ons successfully connected.");
+}
+
+function applyPricingSettings() {
+    const settings = pricingState.settings;
+
+    const quotationSection =
+        document.querySelector(".quotation-section");
+
+    const calculatorHeading =
+        quotationSection?.querySelector(".quotation-heading h2");
+
+    const calculatorDescription =
+        quotationSection?.querySelector(
+            ".quotation-heading > p:not(.section-label)"
+        );
+
+    const formHeading =
+        quotationSection?.querySelector(".quotation-form h3");
+
+    const formDescription =
+        quotationSection?.querySelector(
+            ".quotation-form .form-description"
+        );
+
+    const whatsappButton =
+        document.getElementById("whatsappButton");
+
+    if (calculatorHeading && settings.calculatorHeading) {
+        calculatorHeading.textContent = settings.calculatorHeading;
+    }
+
+    if (calculatorDescription && settings.calculatorDescription) {
+        calculatorDescription.textContent =
+            settings.calculatorDescription;
+    }
+
+    if (formHeading && settings.calculatorHeading) {
+        formHeading.textContent = settings.calculatorHeading;
+    }
+
+    if (formDescription && settings.calculatorDescription) {
+        formDescription.textContent =
+            settings.calculatorDescription;
+    }
+
+    if (whatsappButton && settings.calculatorCtaText) {
+        whatsappButton.textContent =
+            `${settings.calculatorCtaText} ↗`;
+    }
+}
+
+async function loadPublicPricing() {
+    try {
+        const [packages, addons, settings] = await Promise.all([
+            fetchPricingData("/packages"),
+            fetchPricingData("/package-addons"),
+            fetchPricingData("/pricing-settings")
+        ]);
+
+        pricingState.packages = Array.isArray(packages) ? packages : [];
+        pricingState.addons = Array.isArray(addons) ? addons : [];
+        pricingState.settings = settings || {};
+
+        renderPackageCards();
+        renderPackageOptions();
+        renderAddonOptions();
+        applyPricingSettings();
+        calculateQuotation();
+
+    } catch (error) {
+        console.error("Unable to load public pricing:", error);
+
+        const grid = document.querySelector(
+            ".packages-section .packages-grid"
+        );
+
+        if (grid) {
+            grid.innerHTML =
+                '<p class="portfolio-status">Our packages are temporarily unavailable. Please contact us directly.</p>';
+        }
+
+        if (totalPrice) {
+            totalPrice.textContent = "Contact us";
+        }
+    }
+}
+
+if (packageSelect) {
+    packageSelect.addEventListener("change", () => {
+        calculateQuotation();
+        syncBookingPackageFromCalculator();
+    });
+}
+
+weddingEventInputs.forEach(input =>
+    input.addEventListener("change", calculateQuotation)
+);
+
+bookingPackage?.addEventListener(
+    "change",
+    syncCalculatorFromBooking
+);
+
+const whatsappButton = document.getElementById("whatsappButton");
+
+whatsappButton?.addEventListener("click", () => {
+    const quotation = calculateQuotation();
+
+    if (!quotation) {
+        alert("Please select a package before requesting a quotation.");
+        return;
+    }
+
+    const message = `Hello MAK Photography!
+
+I would like to enquire about a wedding photography package.
+
+Package: ${quotation.packageName}
+Events / services: ${quotation.eventNames.join(", ") || quotation.events}
+Additional services: ${quotation.addonNames.length ? quotation.addonNames.join(", ") : "None"}
+Estimated investment: ${formatPrice(quotation.total, quotation.currency)}
+
+This is an indicative estimate. Please contact me to discuss availability and final pricing.
+Thank you!`;
+
+    window.open(
+        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
+        "_blank",
+        "noopener,noreferrer"
+    );
+});
+
+// Set minimum wedding date to today in the visitor's local timezone.
 if (weddingDateInput) {
     const today = new Date();
-    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
-        .toISOString().slice(0, 10);
-    weddingDateInput.min = localToday;
+
+    weddingDateInput.min = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 10);
 }
 
 if (bookingForm) {
     bookingForm.addEventListener("submit", event => {
         event.preventDefault();
+
         if (!bookingForm.reportValidity()) return;
 
         const eventNames = getSelectedEventNames();
+
         if (!eventNames.length) {
             alert("Please select at least one event or service.");
             weddingEventInputs[0]?.focus();
@@ -549,15 +931,30 @@ if (bookingForm) {
         }
 
         const quotation = calculateQuotation();
-        const name = document.getElementById("customerName")?.value.trim() || "";
-        const phone = document.getElementById("customerPhone")?.value.trim() || "";
+
+        const name =
+            document.getElementById("customerName")?.value.trim() || "";
+
+        const phone =
+            document.getElementById("customerPhone")?.value.trim() || "";
+
         const date = weddingDateInput?.value || "";
-        const location = document.getElementById("weddingLocation")?.value.trim() || "";
-        const additionalMessage = document.getElementById("bookingMessage")?.value.trim() || "";
+
+        const location =
+            document.getElementById("weddingLocation")?.value.trim() || "";
+
+        const additionalMessage =
+            document.getElementById("bookingMessage")?.value.trim() || "";
+
+        const bookingPackageName = pricingState.packages.find(
+            item => String(item.id) === String(bookingPackage?.value)
+        )?.name || quotation?.packageName || "Not sure yet";
 
         const formattedDate = date
             ? new Date(`${date}T00:00:00`).toLocaleDateString("en-IN", {
-                day: "numeric", month: "long", year: "numeric"
+                day: "numeric",
+                month: "long",
+                year: "numeric"
             })
             : "Not provided";
 
@@ -572,10 +969,10 @@ Date: ${formattedDate}
 Location: ${location}
 
 MY COLLECTION
-Package: ${quotation.packageName}
+Preferred package: ${bookingPackageName}
 Events / services: ${eventNames.join(", ")}
-Additional services: ${quotation.addonNames.length ? quotation.addonNames.join(", ") : "None"}
-Estimated investment: ${formatINR(quotation.total)}
+Additional services: ${quotation?.addonNames.join(", ") || "None"}
+Estimated investment: ${quotation ? formatPrice(quotation.total, quotation.currency) : "To be discussed"}
 
 Additional notes:
 ${additionalMessage || "None"}
@@ -583,16 +980,27 @@ ${additionalMessage || "None"}
 Please let me know your availability and the final quotation.
 Thank you!`;
 
-        const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-        window.open(url, "_blank", "noopener,noreferrer");
+        window.open(
+            `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
+            "_blank",
+            "noopener,noreferrer"
+        );
     });
 }
+
+loadPublicPricing();
+
+
+// -----------------------------------
+// ALIGN NAVIGATION WITH FIXED HEADER
+// -----------------------------------
 
 // Align each navigation target directly below the fixed header
 function scrollToSection(target, updateHash = true) {
     if (!target) return;
 
     const header = document.querySelector("header");
+
     const headerBottom = header
         ? header.getBoundingClientRect().bottom
         : 0;

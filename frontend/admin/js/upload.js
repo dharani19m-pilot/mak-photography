@@ -1,5 +1,10 @@
+const logoutButton = document.getElementById("logoutButton");
+if (logoutButton) {
+    logoutButton.addEventListener("click", () => MAKAuth.logout());
+}
 
-const API_BASE_URL = "http://localhost:8080/api";
+
+const API_BASE_URL = "https://mak-photography-backend.onrender.com/api";
 
 const gallerySelect = document.getElementById("gallerySelect");
 const photoInput = document.getElementById("photoInput");
@@ -191,7 +196,7 @@ uploadButton.addEventListener("click", async () => {
     uploadStatus.textContent = "";
 
     try {
-        const response = await fetch(
+        const response = await MAKAuth.fetchWithAuth(
             `${API_BASE_URL}/galleries/${galleryId}/photos/bulk`,
             {
                 method: "POST",

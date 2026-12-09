@@ -21,9 +21,10 @@
             <nav>
                 <a href="#" class="nav-link active">Dashboard</a>
                 <a href="galleries.html" class="nav-link">Galleries</a>
+                <a href="upload.html" class="nav-link">Photo Upload</a>
                 <a href="photo-library.html" class="nav-link">Photo Library</a>
-                <a href="#" class="nav-link">Enquiries</a>
-                <a href="#" class="nav-link">Settings</a>
+                <a href="packages.html" class="nav-link">Packages & Pricing</a>
+                <a href="website-content.html" class="nav-link">Website Content</a>
             </nav>
 
             <div class="sidebar-footer">
@@ -39,8 +40,9 @@
                     <h1>Dashboard</h1>
                 </div>
                 <div class="admin-profile">
-                    <span class="avatar">A</span>
-                    <span>Admin</span>
+                    <span class="avatar" id="adminAvatar">A</span>
+                    <span id="adminUsername">Administrator</span>
+                    <button id="logoutButton" class="logout-button" type="button">Log out</button>
                 </div>
             </header>
 
@@ -84,6 +86,8 @@
 
     </div>
 
+    <script src="js/auth.js"></script>
+    <script>MAKAuth.requireAuth();</script>
     <script src="js/admin.js"></script>
 </body>
 
