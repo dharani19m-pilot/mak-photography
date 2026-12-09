@@ -6,17 +6,22 @@ if (!MAKAuth.requireAuth()) {
 }
 
 const logoutButton = document.getElementById("logoutButton");
+
 if (logoutButton) {
     logoutButton.addEventListener("click", () => MAKAuth.logout());
 }
 
 const adminUsername = document.getElementById("adminUsername");
 const adminAvatar = document.getElementById("adminAvatar");
+
 if (adminUsername && adminAvatar) {
     try {
         const tokenPayload = JSON.parse(atob(
-            MAKAuth.getToken().split(".")[1].replace(/-/g, "+").replace(/_/g, "/")
+            MAKAuth.getToken().split(".")[1]
+                .replace(/-/g, "+")
+                .replace(/_/g, "/")
         ));
+
         const username = tokenPayload.sub || "Administrator";
         adminUsername.textContent = username;
         adminAvatar.textContent = username.charAt(0).toUpperCase();
@@ -25,13 +30,13 @@ if (adminUsername && adminAvatar) {
     }
 }
 
-
 async function loadDashboard() {
     const galleryList = document.getElementById("galleryList");
 
     try {
-        // Fetch published galleries
-        const response = await fetch(`${API_BASE_URL}/public/galleries`);
+        const response = await MAKAuth.fetchWithAuth(
+            `${API_BASE_URL}/admin/galleries`
+        );
 
         if (!response.ok) {
             throw new Error(`Gallery API returned HTTP ${response.status}`);
@@ -39,16 +44,17 @@ async function loadDashboard() {
 
         const galleries = await response.json();
 
-        // Update gallery statistics
+        const publishedCount =
+            galleries.filter(g => g.published).length;
+
         document.getElementById("galleryCount").textContent =
             galleries.length;
 
         document.getElementById("publishedCount").textContent =
-            galleries.length;
+            publishedCount;
 
-        // Fetch photographs belonging to each gallery
         const photoCounts = await Promise.all(
-            galleries.map(async (gallery) => {
+            galleries.map(async gallery => {
                 const photoResponse = await MAKAuth.fetchWithAuth(
                     `${API_BASE_URL}/galleries/${gallery.id}/photos`
                 );
@@ -64,17 +70,13 @@ async function loadDashboard() {
             })
         );
 
-        const totalPhotos = photoCounts.reduce(
-            (total, count) => total + count, 0
-        );
+        document.getElementById("photoCount").textContent =
+            photoCounts.reduce((total, count) => total + count, 0);
 
-        document.getElementById("photoCount").textContent = totalPhotos;
-
-        // Display galleries
         galleryList.replaceChildren();
 
         if (galleries.length === 0) {
-            galleryList.textContent = "No published galleries found.";
+            galleryList.textContent = "No galleries found. Create your first gallery.";
             return;
         }
 
@@ -91,21 +93,25 @@ async function loadDashboard() {
             category.style.color = "#77716A";
             category.style.marginTop = "6px";
 
-            item.append(title, category);
+            const status = document.createElement("span");
+            status.textContent = gallery.published ? "Published" : "Draft";
+            status.className =
+                `gallery-status ${gallery.published ? "published" : "draft"}`;
+
+            item.append(title, category, status);
             galleryList.appendChild(item);
         });
 
     } catch (error) {
         console.error("Dashboard loading failed:", error);
         galleryList.textContent =
-            "Unable to load dashboard data. Check the browser console.";
+            `Unable to load dashboard data: ${error.message}`;
     }
 }
 
-
 document.getElementById("addGalleryButton")
     .addEventListener("click", () => {
-        alert("Gallery creation will be implemented in the next step.");
+        window.location.href = "galleries.html?create=1";
     });
 
 loadDashboard();

@@ -51,6 +51,12 @@ document.addEventListener("DOMContentLoaded", () => {
     // Gallery card actions
     document.getElementById("galleryGrid")
         .addEventListener("click", handleGalleryAction);
+
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("create") === "1") {
+        openCreateModal();
+    }
 });
 
 
