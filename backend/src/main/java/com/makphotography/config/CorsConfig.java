@@ -20,7 +20,7 @@ public class CorsConfig {
         configuration.setAllowedOrigins(List.of(
                 "http://localhost:5500",
                 "http://127.0.0.1:5500",
-                "https://YOUR-FRONTEND-URL.onrender.com"
+                "https://mak-photography.onrender.com"
         ));
 
         configuration.setAllowedMethods(List.of(
