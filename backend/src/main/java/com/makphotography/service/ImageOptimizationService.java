@@ -15,7 +15,7 @@ public class ImageOptimizationService {
 
     private static final long MAX_INPUT_SIZE = 15L * 1024 * 1024;
     private static final int MAX_DIMENSION = 2560;
-    private static final long MAX_PIXELS = 5_000_000L;
+    private static final long MAX_PIXELS = 6_553_600L;
 
     /**
      * The browser optimises photographs before upload. The backend validates
