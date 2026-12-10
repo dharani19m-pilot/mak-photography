@@ -55,7 +55,7 @@ async function optimisePhoto(file) {
         // Fill white first so transparent PNG areas do not turn black in JPEG.
         context.fillStyle = "#ffffff";
         context.fillRect(0, 0, canvas.width, canvas.height);
-        context.drawImage(bitmap, 0, 0);
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
 
         const blob = await new Promise((resolve, reject) => {
             canvas.toBlob(result => {
@@ -67,7 +67,7 @@ async function optimisePhoto(file) {
             }, "image/jpeg", JPEG_QUALITY);
         });
 
-        const baseName = file.name.replace(/\\.[^.]+$/, "");
+        const baseName = file.name.replace(/\.[^.]+$/, "");
 
         return new File([blob], baseName + ".jpg", {
             type: "image/jpeg",
@@ -263,6 +263,7 @@ uploadButton.addEventListener("click", async () => {
             );
 
             const optimisedFile = await optimisePhoto(file);
+            console.info("Photo optimised:", file.name, "original bytes:", file.size, "optimised bytes:", optimisedFile.size);
             optimisedFiles.push(optimisedFile);
         }
 
