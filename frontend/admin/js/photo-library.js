@@ -19,8 +19,8 @@ let currentGalleryCoverUrl = null;
 
 async function loadGalleries() {
     try {
-        const response = await fetch(
-            `${API_BASE_URL}/public/galleries`
+        const response = await MAKAuth.fetchWithAuth(
+            `${API_BASE_URL}/admin/galleries`
         );
 
         if (!response.ok) {
