@@ -33,15 +33,18 @@ async function optimisePhoto(file) {
     let bitmap;
 
     try {
-        bitmap = await createImageBitmap(file, {
-            resizeWidth: MAX_IMAGE_DIMENSION,
-            resizeHeight: MAX_IMAGE_DIMENSION,
-            resizeQuality: "high"
-        });
+        bitmap = await createImageBitmap(file);
+
+        // Scale proportionally so portrait and landscape photographs are not distorted.
+        const scale = Math.min(
+            1,
+            MAX_IMAGE_DIMENSION / bitmap.width,
+            MAX_IMAGE_DIMENSION / bitmap.height
+        );
 
         const canvas = document.createElement("canvas");
-        canvas.width = bitmap.width;
-        canvas.height = bitmap.height;
+        canvas.width = Math.round(bitmap.width * scale);
+        canvas.height = Math.round(bitmap.height * scale);
 
         const context = canvas.getContext("2d", { alpha: false });
 
