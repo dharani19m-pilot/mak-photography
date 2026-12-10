@@ -144,7 +144,7 @@ public class PhotoService {
 
         List<String> allowedTypes = Arrays.asList(
             "image/jpeg",
-            "image/png",
+            "image/png"
         );
 
         if (contentType == null ||
