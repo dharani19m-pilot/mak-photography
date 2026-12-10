@@ -97,6 +97,11 @@ function createGalleryCard(gallery, index) {
     caption.append(category, title);
     article.append(image, caption);
 
+    // Open the full gallery when a visitor selects its cover card.
+    article.addEventListener("click", () => {
+        openGalleryDetail(gallery.slug);
+    });
+
     return article;
 }
 
@@ -372,7 +377,7 @@ let currentImageIndex = 0;
 function refreshVisibleImages() {
     visibleImages = Array.from(
         document.querySelectorAll(
-            ".portfolio-item:not([hidden]) img, .gallery-photo-item img"
+            ".gallery-photo-item img"
         )
     );
 }
@@ -398,11 +403,15 @@ function openLightbox(image) {
 
     showLightboxImage(index);
     lightbox.hidden = false;
+    lightbox.classList.add("active");
+    lightbox.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
 }
 
 function closeLightbox() {
     lightbox.hidden = true;
+    lightbox.classList.remove("active");
+    lightbox.setAttribute("aria-hidden", "true");
     lightboxImage.src = "";
     document.body.style.overflow = "";
 }
