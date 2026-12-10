@@ -18,6 +18,65 @@ const uploadStatus = document.getElementById("uploadStatus");
 let selectedFiles = [];
 let previewUrls = [];
 
+// Automatically resize large photographs in the browser before sending them
+// to the backend. This keeps full-resolution decoding off the Render server.
+const MAX_IMAGE_DIMENSION = 2560;
+const JPEG_QUALITY = 0.85;
+
+async function optimisePhoto(file) {
+    if (typeof createImageBitmap !== "function") {
+        throw new Error(
+            "This browser does not support automatic photo optimisation. Please use an up-to-date Chrome, Edge, or Safari browser."
+        );
+    }
+
+    let bitmap;
+
+    try {
+        bitmap = await createImageBitmap(file, {
+            resizeWidth: MAX_IMAGE_DIMENSION,
+            resizeHeight: MAX_IMAGE_DIMENSION,
+            resizeQuality: "high"
+        });
+
+        const canvas = document.createElement("canvas");
+        canvas.width = bitmap.width;
+        canvas.height = bitmap.height;
+
+        const context = canvas.getContext("2d", { alpha: false });
+
+        if (!context) {
+            throw new Error("Unable to prepare this photograph for upload.");
+        }
+
+        // Fill white first so transparent PNG areas do not turn black in JPEG.
+        context.fillStyle = "#ffffff";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(bitmap, 0, 0);
+
+        const blob = await new Promise((resolve, reject) => {
+            canvas.toBlob(result => {
+                if (result) {
+                    resolve(result);
+                } else {
+                    reject(new Error("Could not optimise " + file.name));
+                }
+            }, "image/jpeg", JPEG_QUALITY);
+        });
+
+        const baseName = file.name.replace(/\\.[^.]+$/, "");
+
+        return new File([blob], baseName + ".jpg", {
+            type: "image/jpeg",
+            lastModified: file.lastModified
+        });
+    } finally {
+        if (bitmap) {
+            bitmap.close();
+        }
+    }
+}
+
 async function loadGalleries() {
     try {
         const response = await MAKAuth.fetchWithAuth(
@@ -185,17 +244,33 @@ uploadButton.addEventListener("click", async () => {
     }
 
     const filesToUpload = [...selectedFiles];
-    const formData = new FormData();
-
-    filesToUpload.forEach(file => {
-        formData.append("files", file);
-    });
 
     uploadButton.disabled = true;
-    uploadButton.textContent = "Uploading...";
+    uploadButton.textContent = "Preparing photographs...";
     uploadStatus.textContent = "";
 
     try {
+        const optimisedFiles = [];
+
+        for (let index = 0; index < filesToUpload.length; index++) {
+            const file = filesToUpload[index];
+
+            showStatus(
+                `Optimising photograph ${index + 1} of ${filesToUpload.length}: ${file.name}`
+            );
+
+            const optimisedFile = await optimisePhoto(file);
+            optimisedFiles.push(optimisedFile);
+        }
+
+        const formData = new FormData();
+
+        optimisedFiles.forEach(file => {
+            formData.append("files", file);
+        });
+
+        uploadButton.textContent = "Uploading photographs...";
+
         const response = await MAKAuth.fetchWithAuth(
             `${API_BASE_URL}/galleries/${galleryId}/photos/bulk`,
             {
@@ -219,7 +294,6 @@ uploadButton.addEventListener("click", async () => {
 
         selectedFiles = [];
         renderPreviews();
-
         photoInput.value = "";
 
     } catch (error) {
