@@ -1,87 +1,85 @@
 package com.makphotography.service;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.Iterator;
+
+import javax.imageio.ImageIO;
+import javax.imageio.ImageReader;
+import javax.imageio.stream.ImageInputStream;
 
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import net.coobird.thumbnailator.Thumbnails;
-
 @Service
 public class ImageOptimizationService {
 
-    private static final long MAX_INPUT_SIZE =
-            60L * 1024 * 1024;
+    private static final long MAX_INPUT_SIZE = 15L * 1024 * 1024;
+    private static final int MAX_DIMENSION = 2560;
+    private static final long MAX_PIXELS = 5_000_000L;
 
-    private static final long MAX_OUTPUT_SIZE =
-            9L * 1024 * 1024;
-
-    private static final int[] DIMENSIONS = {
-        2560, 2048, 1600, 1280
-    };
-
-    private static final double[] QUALITIES = {
-        0.85, 0.75, 0.65, 0.55
-    };
-
-    public byte[] optimize(MultipartFile file)
-            throws IOException {
-
+    /**
+     * The browser optimises photographs before upload. The backend validates
+     * the encoded image without decoding its full pixel raster, avoiding the
+     * large heap allocations that caused Render uploads to fail.
+     */
+    public byte[] optimize(MultipartFile file) throws IOException {
         validateInput(file);
-
-        byte[] optimizedImage = null;
-
-        for (int dimension : DIMENSIONS) {
-
-            for (double quality : QUALITIES) {
-
-                ByteArrayOutputStream output =
-                        new ByteArrayOutputStream();
-
-                Thumbnails.of(file.getInputStream())
-                    .size(dimension, dimension)
-                    .outputFormat("jpg")
-                    .outputQuality(quality)
-                    .imageType(
-                        java.awt.image.BufferedImage.TYPE_INT_RGB
-                    )
-                    .toOutputStream(output);
-
-                optimizedImage = output.toByteArray();
-
-                if (optimizedImage.length <= MAX_OUTPUT_SIZE) {
-                    return optimizedImage;
-                }
-            }
-        }
-
-        throw new IllegalArgumentException(
-            "Unable to optimize image below 9 MB. "
-            + "Please use a smaller image."
-        );
+        validateDimensions(file);
+        return file.getBytes();
     }
 
     private void validateInput(MultipartFile file) {
-
         if (file == null || file.isEmpty()) {
-            throw new IllegalArgumentException(
-                "Image file is required");
+            throw new IllegalArgumentException("Image file is required");
         }
 
         if (file.getSize() > MAX_INPUT_SIZE) {
             throw new IllegalArgumentException(
-                "Original image must not exceed 60 MB");
+                "Optimised image must not exceed 15 MB");
         }
 
         String contentType = file.getContentType();
-
         if (contentType == null ||
                 !(contentType.equalsIgnoreCase("image/jpeg")
                 || contentType.equalsIgnoreCase("image/png"))) {
-
             throw new IllegalArgumentException(
                 "Only JPEG and PNG images are supported");
+        }
+    }
+
+    private void validateDimensions(MultipartFile file) throws IOException {
+        try (ImageInputStream input =
+                ImageIO.createImageInputStream(file.getInputStream())) {
+
+            if (input == null) {
+                throw new IllegalArgumentException(
+                    "Unable to read the uploaded image");
+            }
+
+            Iterator<ImageReader> readers = ImageIO.getImageReaders(input);
+            if (!readers.hasNext()) {
+                throw new IllegalArgumentException(
+                    "The uploaded file is not a supported image");
+            }
+
+            ImageReader reader = readers.next();
+            try {
+                reader.setInput(input, true, true);
+
+                int width = reader.getWidth(0);
+                int height = reader.getHeight(0);
+                long pixels = (long) width * height;
+
+                if (width > MAX_DIMENSION || height > MAX_DIMENSION
+                        || pixels > MAX_PIXELS) {
+                    throw new IllegalArgumentException(
+                        "Image dimensions exceed the upload limit. "
+                        + "Please select the photograph through the MAK "
+                        + "admin upload page so it can be optimised automatically.");
+                }
+            } finally {
+                reader.dispose();
+            }
         }
     }
 }
