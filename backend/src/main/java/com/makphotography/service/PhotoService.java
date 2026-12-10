@@ -23,7 +23,7 @@ import com.makphotography.exception.ResourceNotFoundException;
 @Service
 public class PhotoService {
 
-    private static final long MAX_FILE_SIZE = 60L * 1024 * 1024;
+    private static final long MAX_FILE_SIZE = 15L * 1024 * 1024;
 
 
     private final Cloudinary cloudinary;
@@ -137,7 +137,7 @@ public class PhotoService {
 
         if (file.getSize() > MAX_FILE_SIZE) {
             throw new IllegalArgumentException(
-                "Each image must be 60 MB or smaller");
+                "Each optimised image must be 15 MB or smaller");
         }
 
         String contentType = file.getContentType();
@@ -145,13 +145,12 @@ public class PhotoService {
         List<String> allowedTypes = Arrays.asList(
             "image/jpeg",
             "image/png",
-            "image/webp"
         );
 
         if (contentType == null ||
                 !allowedTypes.contains(contentType)) {
             throw new IllegalArgumentException(
-                "Only JPEG, PNG and WEBP images are allowed");
+                "Only JPEG and PNG images are allowed");
         }
     }
 
